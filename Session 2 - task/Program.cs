@@ -30,7 +30,6 @@ namespace Session_2___task
                         if (numbers.Count == 0)
                         {
                             Console.WriteLine("[] - the list is empty");
-                            return;
                         }
 
                         Console.WriteLine("[ " + string.Join(" ", numbers) + " ]");
