@@ -24,12 +24,6 @@ namespace Session_2___task
 
                 choice = Console.ReadLine()?.Trim().ToUpperInvariant()?? "";
 
-                if (string.IsNullOrEmpty(choice))
-                {
-                    Console.WriteLine("Unknown selection, please try again");
-                    continue;
-                }
-
                 switch (choice)
                 {
                     case "P":
@@ -72,7 +66,7 @@ namespace Session_2___task
                         else
                         {
                             double mean = numbers.Average();
-                            Console.WriteLine($"The mean is {mean.ToString(CultureInfo.InvariantCulture)}");
+                            Console.WriteLine($"The mean is {mean}");
                         }
                         break;
 
