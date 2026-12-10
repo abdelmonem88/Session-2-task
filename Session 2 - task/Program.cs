@@ -1,6 +1,4 @@
-﻿using System.Globalization;
-
-namespace Session_2___task
+﻿namespace Session_2___task
 {
     internal class Program
     {
@@ -31,8 +29,19 @@ namespace Session_2___task
                         {
                             Console.WriteLine("[] - the list is empty");
                         }
-
-                        Console.WriteLine("[ " + string.Join(" ", numbers) + " ]");
+                        else
+                        {
+                            Console.Write("[ ");
+                            for (int i = 0; i < numbers.Count; i++)
+                            {
+                                Console.Write(numbers[i]);
+                                if (i < numbers.Count - 1)
+                                {
+                                    Console.Write(" ");
+                                }
+                            }
+                            Console.WriteLine(" ]");
+                        }
                         break;
 
                     case "A":
@@ -41,7 +50,17 @@ namespace Session_2___task
 
                         if (int.TryParse(input, out int number))
                         {
-                            if (numbers.Contains(number))
+                            bool exists = false;
+                            for (int i = 0; i < numbers.Count; i++)
+                            {
+                                if (numbers[i] == number)
+                                {
+                                    exists = true;
+                                    break;
+                                }
+                            }
+
+                            if (exists)
                             {
                                 Console.WriteLine($"{number} already exists");
                             }
@@ -64,7 +83,13 @@ namespace Session_2___task
                         }
                         else
                         {
-                            double mean = numbers.Average();
+                            int sum = 0;
+                            for (int i = 0; i < numbers.Count; i++)
+                            {
+                                sum += numbers[i];
+                            }
+
+                            double mean = (double)sum / numbers.Count;
                             Console.WriteLine($"The mean is {mean}");
                         }
                         break;
@@ -76,7 +101,16 @@ namespace Session_2___task
                         }
                         else
                         {
-                            Console.WriteLine($"The smallest number is {numbers.Min()}");
+                            int smallest = numbers[0];
+                            for (int i = 1; i < numbers.Count; i++)
+                            {
+                                if (numbers[i] < smallest)
+                                {
+                                    smallest = numbers[i];
+                                }
+                            }
+
+                            Console.WriteLine($"The smallest number is {smallest}");
                         }
                         break;
 
@@ -87,7 +121,16 @@ namespace Session_2___task
                         }
                         else
                         {
-                            Console.WriteLine($"The largest number is {numbers.Max()}");
+                            int largest = numbers[0];
+                            for (int i = 1; i < numbers.Count; i++)
+                            {
+                                if (numbers[i] > largest)
+                                {
+                                    largest = numbers[i];
+                                }
+                            }
+
+                            Console.WriteLine($"The largest number is {largest}");
                         }
                         break;
 
@@ -101,7 +144,16 @@ namespace Session_2___task
                         }
                         else
                         {
-                            int index = numbers.IndexOf(searchNumber);
+                            int index = -1;
+                            for (int i = 0; i < numbers.Count; i++)
+                            {
+                                if (numbers[i] == searchNumber)
+                                {
+                                    index = i;
+                                    break;
+                                }
+                            }
+
                             if (index >= 0)
                             {
                                 Console.WriteLine($"{searchNumber} found at index {index}");
